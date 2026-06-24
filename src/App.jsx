@@ -16,6 +16,7 @@ import {
 import { ORDER_STATUS } from './utils/orderStatus.js'
 import {
   createOrder,
+  deleteOrder as deleteOrderInSupabase,
   fetchOrders,
   updateOrderStatus as updateOrderStatusInSupabase,
 } from './utils/ordersApi.js'
@@ -190,6 +191,19 @@ function App() {
     }
   }
 
+  async function deleteOrder(orderId) {
+    try {
+      await deleteOrderInSupabase(orderId)
+      setOrders((currentOrders) => currentOrders.filter((order) => order.id !== orderId))
+      setOrdersError('')
+    } catch (error) {
+      const message = error.message?.includes("public.orders")
+        ? 'Supabase 里还没有 orders 表，请先运行项目里的 supabase-orders.sql。'
+        : error.message || '删除点单失败，请稍后再试。'
+      setOrdersError(message)
+    }
+  }
+
   function submitReview(review) {
     setReviews((currentReviews) => {
       const otherReviews = currentReviews.filter((item) => item.orderId !== review.orderId)
@@ -228,6 +242,7 @@ function App() {
       <ChefPage
         orders={orders}
         title="点单管理"
+        onDeleteOrder={deleteOrder}
         onUpdateOrderStatus={updateOrderStatus}
       />
     )

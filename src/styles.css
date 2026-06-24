@@ -675,6 +675,47 @@ input[type='range'] {
   margin-top: 14px;
 }
 
+.order-footer-action {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+}
+
+.trash-button {
+  min-height: 38px;
+  padding: 8px 12px;
+  color: #7d372b;
+  font-weight: 800;
+  border: 3px solid #8f4a2e;
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, #fff4d2 0%, #f4d28d 100%);
+  box-shadow:
+    inset 0 -3px 0 rgba(116, 68, 37, 0.18),
+    0 3px 0 rgba(102, 56, 32, 0.18);
+}
+
+.trash-button::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  vertical-align: -1px;
+  border: 2px solid currentColor;
+  border-top-width: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 3px,
+    rgba(125, 55, 43, 0.35) 3px 5px
+  );
+}
+
+.trash-button:hover {
+  color: #ffffff;
+  background: #c94c3f;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

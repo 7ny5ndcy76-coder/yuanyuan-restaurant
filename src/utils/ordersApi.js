@@ -68,3 +68,17 @@ export async function updateOrderStatus(orderId, status) {
 
   return toAppOrder(data)
 }
+
+export async function deleteOrder(orderId) {
+  if (!supabase) {
+    throw new Error('Supabase 尚未配置')
+  }
+
+  const { error } = await supabase.from('orders').delete().eq('id', orderId)
+
+  if (error) {
+    throw error
+  }
+
+  return orderId
+}

@@ -6,7 +6,15 @@ function getOrderTotal(order) {
   return order.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
 }
 
-function ChefPage({ orders, onUpdateOrderStatus, title = '点单管理' }) {
+function ChefPage({ orders, onDeleteOrder, onUpdateOrderStatus, title = '点单管理' }) {
+  function handleDeleteOrder(orderId) {
+    const confirmed = window.confirm('确定要删除这条点单吗？删除后顾客端刷新也会消失。')
+
+    if (confirmed) {
+      onDeleteOrder(orderId)
+    }
+  }
+
   return (
     <section className="page">
       <div className="page-title">
@@ -57,6 +65,16 @@ function ChefPage({ orders, onUpdateOrderStatus, title = '点单管理' }) {
               <div className="total-row">
                 <span>点单爱心</span>
                 <strong>{formatHearts(getOrderTotal(order))}</strong>
+              </div>
+
+              <div className="order-footer-action">
+                <button
+                  className="trash-button"
+                  type="button"
+                  onClick={() => handleDeleteOrder(order.id)}
+                >
+                  废纸篓
+                </button>
               </div>
             </article>
           ))}

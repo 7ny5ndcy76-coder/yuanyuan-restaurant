@@ -29,6 +29,7 @@ alter table public.orders enable row level security;
 drop policy if exists "Allow public read orders" on public.orders;
 drop policy if exists "Allow public insert orders" on public.orders;
 drop policy if exists "Allow public update orders" on public.orders;
+drop policy if exists "Allow public delete orders" on public.orders;
 
 create policy "Allow public read orders"
 on public.orders
@@ -48,3 +49,9 @@ for update
 to anon
 using (true)
 with check (true);
+
+create policy "Allow public delete orders"
+on public.orders
+for delete
+to anon
+using (true);
